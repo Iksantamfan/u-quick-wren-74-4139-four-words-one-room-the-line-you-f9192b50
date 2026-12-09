@@ -15,6 +15,10 @@ ENTRY = (
     "'She would've loved this \u2014 I mean, not the dying part.'"
 )
 
+# The sealed gate needs 1-140 characters; fail loudly instead of
+# submitting a line the judge never sees.
+assert 1 <= len(ENTRY) <= 140, f"entry is {len(ENTRY)} chars, gate needs 1-140"
+
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
